@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('cart_id');
             $table->unsignedBigInteger('product_id');
             $table->unsignedInteger('quantity')->default(1);
-            $table->unsignedBigInteger('variant_id')->nullable()->after('product_id');
+            $table->unsignedBigInteger('variant_id')->nullable();
             $table->timestamps();
             $table->foreign('variant_id')->references('id')->on('product_variants')->onDelete('cascade');
             $table->foreign('cart_id')->references('id')->on('carts')->onDelete('cascade');
